@@ -19,7 +19,7 @@ gamescope, Governor and the rest) live in the [main repo](https://github.com/Ste
 Everything else comes from [Arch Linux ARM](https://archlinuxarm.org), and that's the **base**.
 
 Arch Linux ARM updates every day, which is great for a desktop and bad for a handheld you want to
-just work. So Steamling takes a snapshot of exactly the packages a build used, around 1,100 of
+just work. So Steamling takes a snapshot of exactly the packages a build used, around 900 of
 them, and keeps it here. Every build and every handheld then gets the same versions, and the base
 only moves when we decide to move it.
 
@@ -31,12 +31,12 @@ The repo has no code, only releases:
 
 | Release | What's in it |
 | --- | --- |
-| `base` | The live base: the package database, the lockfile, the Arch Linux ARM rootfs tarball the build starts from, and the first third of the packages |
-| `base-2`, `base-3` | The rest of the packages |
-| `base-prev`, `base-prev-2`, `base-prev-3` | The base before this one, kept so the last release can still be rebuilt |
+| `base` | The live base: the package database, the lockfile, the Arch Linux ARM rootfs tarball the build starts from, and the first part of the packages |
+| `base-2` (and `base-3` and on, if a base ever needs more) | The rest of the packages |
+| `base-prev`, `base-prev-2`, ... | The base before this one, kept so the last release can still be rebuilt |
 | `base-next*` | Only there while a new base is uploading. It replaces `base*` once every file is up |
 
-GitHub allows 1,000 files per release and the base has over 2,000 (every package comes with its
+GitHub allows 1,000 files per release and the base has nearly 1,800 (every package comes with its
 signature), which is why it's split. Each release's title says which snapshot it belongs to, and
 `SNAPSHOT_ID` in `base` holds the id of the live one.
 
@@ -49,7 +49,6 @@ section in `/etc/pacman.conf` looks like this:
 [steamling-base]
 SigLevel = Required DatabaseOptional
 CacheServer = https://github.com/Steamling/base/releases/download/base-2
-CacheServer = https://github.com/Steamling/base/releases/download/base-3
 Server = https://github.com/Steamling/base/releases/download/base
 ```
 
