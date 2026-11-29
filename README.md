@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/steamling-logo.svg" alt="Steamling logo" width="180">
+  <img src="assets/base-banner.png" alt="The steamling, Steamling's little red dragon, perched on a stack of ice blocks: the frozen base" width="100%">
 </p>
 
 <h3 align="center">Steamling base</h3>
@@ -55,7 +55,8 @@ Server = https://github.com/Steamling/base/releases/download/base
 pacman tries the `CacheServer` lines first and quietly moves on when a package isn't there, so it
 finds every package whichever release holds it. The database only ever comes from `base`.
 
-`sudo steamling-base status` on a handheld shows which snapshot it's on.
+`sudo steamling-base status` on a handheld shows which snapshot it's on. A Steamling update moves
+a handheld to a new snapshot when there is one, so there's never anything to change here by hand.
 
 ## Can I trust these files?
 
@@ -83,7 +84,7 @@ walks through it, including how to host a base of your own somewhere else.
 
 ## Licenses
 
-Every package here keeps its own license; you'll find it inside the package, under
+Every package here keeps its own license, which you'll find inside the package under
 `/usr/share/licenses`. Steamling only collects and hosts them, as built by
 [Arch Linux ARM](https://archlinuxarm.org). Steamling's own code is
 [GPL-2.0-or-later](https://github.com/Steamling/steamling/blob/main/LICENSE.md).
