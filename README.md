@@ -14,7 +14,11 @@
 
 ## What this is
 
-Steamling is made of two kinds of packages. The ones we build ourselves (the kernel, Mesa,
+**Just using Steamling? You never need to come here.** Your handheld gets what it needs from this
+repo by itself when you update it. This page is for the curious, and for people building Steamling.
+
+Steamling is made of two kinds of packages (a package is one piece of software, packed up so the
+handheld can install it). The ones we build ourselves (the kernel, Mesa,
 gamescope, Governor and the rest) live in the [main repo](https://github.com/Steamling/steamling).
 Everything else comes from [Arch Linux ARM](https://archlinuxarm.org), and that's the **base**.
 
@@ -23,7 +27,8 @@ just work. So Steamling takes a snapshot of exactly the packages a build used, a
 them, and keeps it here. Every build and every handheld then gets the same versions, and the base
 only moves when we decide to move it.
 
-There's nothing to download here by hand. pacman reads these releases directly.
+There's nothing to download here by hand. The handheld's update tool (pacman, Arch Linux's
+package manager) reads these releases directly.
 
 ## How it's laid out
 
@@ -31,7 +36,7 @@ The repo has no code, only releases:
 
 | Release | What's in it |
 | --- | --- |
-| `base` | The live base: the package database, the lockfile, the Arch Linux ARM rootfs tarball the build starts from, and the first part of the packages |
+| `base` | The live base: the list of packages (its database and lockfile), the starting system the build begins from (the Arch Linux ARM "rootfs" archive), and the first part of the packages |
 | `base-2` (and `base-3` and on, if a base ever needs more) | The rest of the packages |
 | `base-prev`, `base-prev-2`, ... | The base before this one, kept so the last release can still be rebuilt |
 | `base-next*` | Only there while a new base is uploading. It replaces `base*` once every file is up |
